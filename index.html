@@ -33,6 +33,11 @@ button.go[disabled]{opacity:.6}
 .steps b{display:block;margin-bottom:6px}
 .steps ol{margin:0;padding-inline-start:20px}
 .steps li{margin:3px 0}
+.rules{margin:16px 0 4px;padding:16px 18px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.rules h2{font-size:17px;margin:0 0 10px}
+.rules ul{margin:0;padding-inline-start:20px}
+.rules li{margin:5px 0;font-size:14.5px}
+.rules .note{margin:12px 0 0;color:var(--ink2);font-size:12.5px;line-height:1.55}
 article.film{border-top:1px solid var(--rule);padding:22px 0 6px}
 article.film:first-of-type{border-top:0}
 .tagline{display:flex;justify-content:space-between;align-items:baseline;color:var(--ink2);font-size:13px;margin-bottom:2px}
@@ -69,6 +74,11 @@ article.film h2{font-size:20px;margin:0 0 10px}
     <h1 id="title">حكايات — ملف النشر</h1>
     <div class="meta" id="count"></div>
   </header>
+  <div class="rules" id="rules" hidden>
+    <h2>قواعد الصفحة</h2>
+    <ul id="rules-list"></ul>
+    <p class="note" id="rules-note"></p>
+  </div>
   <div class="steps">
     <b>قبل ما تبدأ</b>
     <ol>
@@ -124,6 +134,13 @@ article.film h2{font-size:20px;margin:0 0 10px}
   function render(data){
     var list=document.getElementById('list');list.textContent='';
     var films=data.films||[];
+    var rules=data.rules||[];
+    if(rules.length){
+      var rl=document.getElementById('rules-list');rl.textContent='';
+      rules.forEach(function(t){var li=document.createElement('li');li.textContent=t;rl.appendChild(li);});
+      document.getElementById('rules-note').textContent=data.rulesNote||'';
+      document.getElementById('rules').hidden=false;
+    }
     var ready=films.filter(function(f){return f.link}).length;
     document.getElementById('count').textContent=films.length+' أفلام · '+ready+' ماسترز جاهزة';
     films.forEach(function(f){
