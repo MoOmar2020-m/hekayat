@@ -167,7 +167,8 @@ article.film h2{font-size:20px;margin:0 0 10px}
         var open=document.createElement('a');open.className='btn open';open.href=f.link;open.target='_blank';open.rel='noopener';open.textContent='افتح';open.style.textDecoration='none';
         actions.appendChild(open);
         wrap.appendChild(actions);a.appendChild(wrap);
-      }else{
+      }
+      if(!f.link||f.note){
         var note=document.createElement('p');note.className='label';
         note.textContent=f.note||'الماستر لسه بيتعاد بناؤه — اللينك والمدة النهائية هيوصلوا بعد كده.';
         a.appendChild(note);
