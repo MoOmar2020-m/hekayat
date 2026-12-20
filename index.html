@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>حكايات</title>
+<style>
+:root{--paper:#f4efec;--card:#fffdfa;--ink:#251f21;--ink2:#6b6260;--rule:#e4dcd6;--seal:#b3261e;--seal-dark:#8d1d17}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",system-ui,-apple-system,sans-serif;line-height:1.6}
+body{font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+h1,h2,.serif{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-weight:700}
+/* gate */
+#gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px 16px}
+.gate-box{width:100%;max-width:360px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:28px 22px 24px;box-shadow:0 10px 30px rgba(37,31,33,.08);text-align:center}
+.seal{width:64px;height:64px;border-radius:50%;background:var(--seal);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:19px;font-weight:700;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 4px 10px rgba(141,29,23,.35)}
+.gate-box h1{font-size:26px;margin:0 0 4px}
+.gate-box .sub{color:var(--ink2);font-size:14px;margin:0 0 20px}
+input[type=password]{width:100%;padding:13px 14px;font-size:16px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);direction:ltr;text-align:center;letter-spacing:.06em}
+input[type=password]:focus{outline:2px solid var(--seal);outline-offset:1px}
+button.go{width:100%;margin-top:12px;padding:13px;font-size:16px;font-weight:700;color:#fff;background:var(--seal);border:0;border-radius:10px;cursor:pointer}
+button.go:active{background:var(--seal-dark)}
+button.go[disabled]{opacity:.6}
+.err{color:var(--seal);font-size:14px;margin:12px 0 0;min-height:20px}
+/* content */
+#content{display:none}
+.head{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.head h1{font-size:24px;margin:0 0 4px}
+.head .meta{color:var(--ink2);font-size:13px}
+.steps{margin:16px 0 24px;padding:14px 16px;background:var(--card);border:1px solid var(--rule);border-radius:12px;font-size:14px}
+.steps b{display:block;margin-bottom:6px}
+.steps ol{margin:0;padding-inline-start:20px}
+.steps li{margin:3px 0}
+article.film{border-top:1px solid var(--rule);padding:22px 0 6px}
+article.film:first-of-type{border-top:0}
+.tagline{display:flex;justify-content:space-between;align-items:baseline;color:var(--ink2);font-size:13px;margin-bottom:2px}
+article.film h2{font-size:20px;margin:0 0 10px}
+.thumb{display:block;width:132px;height:auto;border-radius:8px;margin:0 0 14px;border:1px solid var(--rule)}
+.field{margin:0 0 14px}
+.label{font-size:12px;color:var(--ink2);letter-spacing:.02em;margin-bottom:2px}
+.value{margin:0;white-space:pre-line}
+.value.title{font-weight:700;font-size:17px}
+.value.link{word-break:break-all;font-size:14px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+.btn:active{background:#f1eae5}
+.btn.open{color:var(--seal);border-color:var(--seal)}
+.foot{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink2);font-size:13px}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:max-content;max-width:80%;background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<section id="gate">
+  <form class="gate-box" id="form" autocomplete="off">
+    <div class="seal">حكايات</div>
+    <h1>ملف النشر</h1>
+    <p class="sub">الصفحة مقفولة. اكتب الباسورد.</p>
+    <input id="pw" type="password" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="الباسورد" required>
+    <button class="go" id="go" type="submit">افتح</button>
+    <p class="err" id="err" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<main class="wrap" id="content">
+  <header class="head">
+    <h1 id="title">حكايات — ملف النشر</h1>
+    <div class="meta" id="count"></div>
+  </header>
+  <div class="steps">
+    <b>قبل ما تبدأ</b>
+    <ol>
+      <li>نزّل الماستر من اللينك، وارفع الفيديو على صفحة حكايات.</li>
+      <li>الصق العنوان في خانة العنوان، والوصف في خانة الوصف.</li>
+      <li>حط الهاشتاجز في آخر الوصف، أو في أول كومنت لو حبيت.</li>
+    </ol>
+  </div>
+  <div id="list"></div>
+  <div class="foot">المدد مقاسة على الماستر نفسه. أي حد معاه لينك الماستر يقدر ينزّله.</div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),content=document.getElementById('content');
+  var form=document.getElementById('form'),pw=document.getElementById('pw'),go=document.getElementById('go'),err=document.getElementById('err');
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},1600);}
+  function b64(buf){var s='';var b=new Uint8Array(buf);for(var i=0;i<b.length;i++){s+=String.fromCharCode(b[i]);}return s;}
+  async function decrypt(password){
+    var res=await fetch('data.bin',{cache:'no-store'});
+    if(!res.ok) throw new Error('net');
+    var buf=new Uint8Array(await res.arrayBuffer());
+    var salt=buf.slice(0,16), iv=buf.slice(16,28), data=buf.slice(28);
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128},key,data);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  function field(label,text,cls){
+    var wrap=document.createElement('div');wrap.className='field';
+    var l=document.createElement('div');l.className='label';l.textContent=label;
+    var v=document.createElement('p');v.className='value'+(cls?' '+cls:'');v.textContent=text;
+    wrap.appendChild(l);wrap.appendChild(v);
+    var actions=document.createElement('div');actions.className='row-actions';
+    actions.appendChild(copyBtn(text));
+    wrap.appendChild(actions);
+    return wrap;
+  }
+  function copyBtn(text){
+    var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='انسخ';
+    b.addEventListener('click',async function(){
+      try{await navigator.clipboard.writeText(text);say('اتنسخ');}
+      catch(e){
+        var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+        try{document.execCommand('copy');say('اتنسخ');}catch(e2){say('مقدرتش أنسخ');}
+        document.body.removeChild(ta);
+      }
+    });
+    return b;
+  }
+  function render(data){
+    var list=document.getElementById('list');list.textContent='';
+    var films=data.films||[];
+    var ready=films.filter(function(f){return f.link}).length;
+    document.getElementById('count').textContent=films.length+' أفلام · '+ready+' ماسترز جاهزة';
+    films.forEach(function(f){
+      var a=document.createElement('article');a.className='film';
+      var tag=document.createElement('div');tag.className='tagline';
+      var n=document.createElement('span');n.textContent='فيلم '+f.n;
+      var d=document.createElement('span');d.textContent='المدة '+f.duration;
+      tag.appendChild(n);tag.appendChild(d);a.appendChild(tag);
+      var h=document.createElement('h2');h.textContent=f.name;a.appendChild(h);
+      if(f.thumb){var img=document.createElement('img');img.className='thumb';img.src=f.thumb;img.alt='ثامبنيل '+f.name;img.loading='lazy';img.decoding='async';a.appendChild(img);}
+      a.appendChild(field('العنوان',f.title,'title'));
+      a.appendChild(field('الوصف',(f.desc||[]).join('\n')));
+      a.appendChild(field('الهاشتاجز',f.tags));
+      if(f.link){
+        var wrap=document.createElement('div');wrap.className='field';
+        var l=document.createElement('div');l.className='label';l.textContent='لينك الماستر';
+        var v=document.createElement('p');v.className='value link';v.textContent=f.link;
+        wrap.appendChild(l);wrap.appendChild(v);
+        var actions=document.createElement('div');actions.className='row-actions';
+        actions.appendChild(copyBtn(f.link));
+        var open=document.createElement('a');open.className='btn open';open.href=f.link;open.target='_blank';open.rel='noopener';open.textContent='افتح';open.style.textDecoration='none';
+        actions.appendChild(open);
+        wrap.appendChild(actions);a.appendChild(wrap);
+      }else{
+        var note=document.createElement('p');note.className='label';
+        note.textContent='الماستر لسه بيتعاد بناؤه — اللينك والمدة النهائية هيوصلوا بعد كده.';
+        a.appendChild(note);
+      }
+      list.appendChild(a);
+    });
+    gate.style.display='none';content.style.display='block';
+    document.getElementById('pw').value='';
+  }
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var p=pw.value;if(!p)return;
+    go.disabled=true;err.textContent='بيفتح…';
+    try{
+      var data=await decrypt(p);
+      render(data);
+    }catch(e){
+      err.textContent=(e&&e.message==='net')?'مش عارف أجيب الملف. جرّب تاني.':'الباسورد غلط.';
+    }finally{go.disabled=false;}
+  });
+})();
+</script>
+</body>
+</html>
