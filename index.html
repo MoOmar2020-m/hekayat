@@ -37,6 +37,7 @@ button.go[disabled]{opacity:.6}
 .rules h2{font-size:17px;margin:0 0 10px}
 .rules ul{margin:0;padding-inline-start:20px}
 .rules li{margin:5px 0;font-size:14.5px}
+.badge{font-size:11.5px;color:var(--seal);border:1px solid var(--seal);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .rules .note{margin:12px 0 0;color:var(--ink2);font-size:12.5px;line-height:1.55}
 article.film{border-top:1px solid var(--rule);padding:22px 0 6px}
 article.film:first-of-type{border-top:0}
@@ -148,12 +149,14 @@ article.film h2{font-size:20px;margin:0 0 10px}
       var tag=document.createElement('div');tag.className='tagline';
       var n=document.createElement('span');n.textContent='فيلم '+f.n;
       var d=document.createElement('span');d.textContent='المدة '+f.duration;
-      tag.appendChild(n);tag.appendChild(d);a.appendChild(tag);
+      tag.appendChild(n);tag.appendChild(d);
+      if(f.status){var bg=document.createElement('span');bg.className='badge';bg.textContent=f.status;tag.appendChild(bg);}
+      a.appendChild(tag);
       var h=document.createElement('h2');h.textContent=f.name;a.appendChild(h);
       if(f.thumb){var img=document.createElement('img');img.className='thumb';img.src=f.thumb;img.alt='ثامبنيل '+f.name;img.loading='lazy';img.decoding='async';a.appendChild(img);}
-      a.appendChild(field('العنوان',f.title,'title'));
-      a.appendChild(field('الوصف',(f.desc||[]).join('\n')));
-      a.appendChild(field('الهاشتاجز',f.tags));
+      if(f.title)a.appendChild(field('العنوان',f.title,'title'));
+      if(f.desc&&f.desc.length)a.appendChild(field('الوصف',f.desc.join('\n')));
+      if(f.tags)a.appendChild(field('الهاشتاجز',f.tags));
       if(f.link){
         var wrap=document.createElement('div');wrap.className='field';
         var l=document.createElement('div');l.className='label';l.textContent='لينك الماستر';
@@ -166,7 +169,7 @@ article.film h2{font-size:20px;margin:0 0 10px}
         wrap.appendChild(actions);a.appendChild(wrap);
       }else{
         var note=document.createElement('p');note.className='label';
-        note.textContent='الماستر لسه بيتعاد بناؤه — اللينك والمدة النهائية هيوصلوا بعد كده.';
+        note.textContent=f.note||'الماستر لسه بيتعاد بناؤه — اللينك والمدة النهائية هيوصلوا بعد كده.';
         a.appendChild(note);
       }
       list.appendChild(a);
